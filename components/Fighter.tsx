@@ -5,7 +5,7 @@ import type { CharacterId } from "@/lib/characters";
 export default function Fighter({ id, alt = "" }: { id: CharacterId; alt?: string }) {
   return (
     <span className="fighter">
-      <Image src={`/characters/${id}.webp`} alt={alt} fill loading="eager" draggable={false} />
+      <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/characters/${id}.webp`} alt={alt} fill loading="eager" draggable={false} />
     </span>
   );
 }

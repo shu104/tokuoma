@@ -10,3 +10,7 @@ npm run dev   # http://localhost:3000
 キャラ一覧と画像は [Ultimate Frame Data](https://ultimateframedata.com/smash) のものを `public/characters/` に保存しています。キャラクターの権利は任天堂および各権利者に帰属します。
 
 キャラを増減する場合は `lib/characters.ts` のIDと `public/characters/<ID>.webp` を編集してください。
+
+## 公開
+
+`npm run build` で `out/` に静的ファイルを書き出します。`main` にpushすると GitHub Actions が GitHub Pages（`/tokuoma/`）へデプロイします。サブパスで公開するときは環境変数 `NEXT_PUBLIC_BASE_PATH` にパスを指定します。
