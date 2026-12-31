@@ -1,0 +1,394 @@
+/* キャラ画像の背景が白なので、画面も白にして切り抜きのように見せる */
+:root {
+  --white: #ffffff;
+  --ink: #1d1a4a;
+  --muted: #5d5a86;
+  --red: #dc1f2e;
+  --blue: #1a5be0;
+  --slant: 1.1rem;
+  --display: "Dela Gothic One", sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-weight: 400;
+}
+
+main:focus {
+  outline: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.p1 {
+  --player: var(--red);
+}
+
+.p2 {
+  --player: var(--blue);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fighter {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.fighter img {
+  object-fit: contain;
+  user-select: none;
+}
+
+.button {
+  min-width: 15rem;
+  padding: 0.8rem 2.2rem;
+  border: 0;
+  background: var(--player, var(--ink));
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--player, var(--ink)) 82%, black);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.button:disabled {
+  background: #e4e3ee;
+  color: var(--muted);
+}
+
+/* clip-pathで外側の枠線が切れるため、内側に出す */
+.button:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -6px;
+}
+
+.button-light,
+.button-light:hover:not(:disabled) {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.button-light:focus-visible {
+  outline-color: var(--ink);
+}
+
+.tag {
+  width: fit-content;
+  padding: 0.35rem 2rem 0.35rem 1.25rem;
+  background: var(--player);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+/* 開始 */
+.start {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: hidden;
+}
+
+.roster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(4.6rem, 9.5vw, 9rem), 1fr));
+  align-content: center;
+  gap: 0.4rem;
+}
+
+.start-band {
+  position: relative;
+  padding: 3.5rem 1.5rem;
+  background: linear-gradient(100deg, var(--red) 50%, var(--blue) 50.1%);
+  color: var(--white);
+  text-align: center;
+  clip-path: polygon(0 1.75rem, 100% 0, 100% calc(100% - 1.75rem), 0 100%);
+}
+
+.start-band h1 {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 1.15;
+}
+
+.start-band h1 span {
+  display: inline-block;
+}
+
+.start-band p {
+  margin: 0.75rem 0 1.5rem;
+}
+
+/* 抽選・選択・結果の共通枠 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 72rem;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 1.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.side {
+  border-top: 4px solid var(--player);
+}
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hand > li {
+  width: calc((100% - 1.5rem) / 3);
+}
+
+.draw .hand {
+  padding-top: 0.75rem;
+}
+
+.draw .hand > li {
+  max-width: 5.9rem;
+}
+
+.draw .waiting {
+  visibility: hidden;
+}
+
+.draw .spinning {
+  opacity: 0.45;
+}
+
+.draw .stopped {
+  animation: land 0.22s ease-out;
+}
+
+@keyframes land {
+  from {
+    transform: scale(1.18);
+  }
+}
+
+/* 選択 */
+.select-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  border-top: 4px solid var(--player);
+}
+
+.select-head p {
+  font-family: var(--display);
+  font-size: 1.35rem;
+}
+
+.pick {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.4rem;
+  border: 3px solid #dddbea;
+  background: var(--white);
+}
+
+.pick:hover:not(:disabled) {
+  border-color: var(--player);
+}
+
+.pick:disabled .fighter {
+  opacity: 0.35;
+}
+
+.pick[aria-pressed="true"] {
+  border-color: var(--player);
+  box-shadow: 0 0 0 3px var(--player);
+}
+
+.order {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  background: var(--player);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 7vw, 3.4rem);
+  line-height: 1;
+  clip-path: polygon(0 0, 72% 0, 100% 100%, 0 100%);
+  padding-right: 14%;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.opponent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.opponent h2 {
+  color: var(--player);
+  font-family: var(--body);
+  font-size: 0.9rem;
+}
+
+.opponent ul {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.opponent li {
+  width: 3.5rem;
+}
+
+/* 結果 */
+.lineup,
+.orders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 54rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.lineup {
+  padding-top: 0.75rem;
+}
+
+.lineup > li {
+  width: 100%;
+  max-width: min(15rem, 28svh);
+  animation: reveal 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.orders span {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  background: linear-gradient(100deg, var(--red) 50%, var(--blue) 50.1%);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.6;
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+@media (min-width: 48rem) {
+  .hand {
+    flex-wrap: nowrap;
+  }
+
+  .hand > li {
+    width: 20%;
+  }
+
+  .draw .hand > li {
+    max-width: min(12rem, 28svh);
+  }
+
+  .result {
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

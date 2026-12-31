@@ -1,1 +1,12 @@
 # tokuoma
+
+スマブラSPの全キャラから5体ずつ抽選し、各プレイヤーが3体と順番（1〜3番手）を選んで、最後に同時開示する2人用アプリです。1台の端末を交代で操作します。
+
+```sh
+npm install
+npm run dev   # http://localhost:3000
+```
+
+キャラ一覧と画像は [Ultimate Frame Data](https://ultimateframedata.com/smash) のものを `public/characters/` に保存しています。キャラクターの権利は任天堂および各権利者に帰属します。
+
+キャラを増減する場合は `lib/characters.ts` のIDと `public/characters/<ID>.webp` を編集してください。
