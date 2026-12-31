@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "tokuoma",
+  "compatibility_date": "2026-12-01",
+  // サーバー処理はなく、next build が書き出す静的ファイルだけを配信する
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

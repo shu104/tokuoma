@@ -1,7 +1,6 @@
 name: Deploy to GitHub Pages
+# 普段の公開先はCloudflare。GitHub Pagesへ出すときだけ手動で実行する
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

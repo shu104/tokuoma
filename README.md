@@ -13,4 +13,9 @@ npm run dev   # http://localhost:3000
 
 ## 公開
 
-`npm run build` で `out/` に静的ファイルを書き出します。`main` にpushすると GitHub Actions が GitHub Pages（`/tokuoma/`）へデプロイします。サブパスで公開するときは環境変数 `NEXT_PUBLIC_BASE_PATH` にパスを指定します。
+`npm run build` で `out/` に静的ファイルを書き出し、Cloudflare Workersの静的アセットとして配信します（設定は `wrangler.jsonc`）。
+
+- ビルドコマンド: `npm run build`
+- デプロイコマンド: `npx wrangler deploy`
+
+GitHub Pagesへ公開する場合は、ActionsからDeploy to GitHub Pagesを手動で実行します。サブパスで公開するときは環境変数 `NEXT_PUBLIC_BASE_PATH` にパスを指定します。
