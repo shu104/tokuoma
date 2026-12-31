@@ -12,7 +12,7 @@ export default function StartScreen({ onStart }: { onStart: () => void }) {
       </div>
       <div className="start-band">
         <h1>
-          <span>5体抽選</span> <span>3体勝負</span>
+          <span>特おま</span><span>(オフライン)</span>
         </h1>
         <p>5体ずつ引いて、3体と出す順番を決めよう。</p>
         <button className="button button-light" onClick={onStart}>

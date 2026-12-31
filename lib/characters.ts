@@ -49,7 +49,6 @@ export const CHARACTERS = [
   "mii_swordfighter",
   "minmin",
   "mr_game_and_watch",
-  "mythra",
   "ness",
   "olimar",
   "pac_man",
@@ -59,10 +58,10 @@ export const CHARACTERS = [
   "pikachu",
   "piranha_plant",
   "pit",
-  "pt_squirtle",
-  "pt_ivysaur",
-  "pt_charizard",
-  "pyra",
+  // ゼニガメ・フシギソウ・リザードンは1キャラ扱い（画像はリザードン）
+  "pokemon_trainer",
+  // ホムラ・ヒカリは1キャラ扱い（画像はホムラ）
+  "pyra_mythra",
   "richter",
   "ridley",
   "rob",

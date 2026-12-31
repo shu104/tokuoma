@@ -4,7 +4,7 @@ import "@fontsource/zen-kaku-gothic-new/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "5体抽選 3体勝負",
+  title: "特おま(オフライン)",
   description: "全キャラから5体ずつ抽選し、3体と出す順番を選んで同時に開示する2人用アプリ",
 };
 
